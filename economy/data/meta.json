@@ -1,20 +1,21 @@
 {
-  "fetchedAt": "2026-12-01T11:00:33.811Z",
+  "fetchedAt": "2026-12-02T11:14:54.391Z",
   "sources": [
     "yahoo",
     "worldbank",
     "coingecko",
-    "treasury",
     "bls",
     "nyfed",
     "derived"
   ],
-  "seriesCount": 87,
+  "seriesCount": 88,
   "held": [
     "hy_oas",
     "nfci",
     "m2",
     "icsa",
+    "twoy",
+    "spread_3m10s",
     "gdpc1",
     "gdppot",
     "t5yifr",
@@ -32,6 +33,7 @@
     "gdp_nom",
     "walcl",
     "tcmdo",
+    "spread_2s10s",
     "output_gap",
     "taylor_implied",
     "taylor_gap",
@@ -68,12 +70,22 @@
       "error": "FRED CSV unreachable and FRED_API_KEY is not set"
     },
     {
+      "id": "twoy",
+      "source": "fred",
+      "error": "FRED CSV unreachable and FRED_API_KEY is not set"
+    },
+    {
       "id": "dgs10",
       "source": "fred",
       "error": "FRED CSV unreachable and FRED_API_KEY is not set"
     },
     {
       "id": "t10y2y",
+      "source": "fred",
+      "error": "FRED CSV unreachable and FRED_API_KEY is not set"
+    },
+    {
+      "id": "spread_3m10s",
       "source": "fred",
       "error": "FRED CSV unreachable and FRED_API_KEY is not set"
     },
@@ -161,6 +173,11 @@
       "id": "tcmdo",
       "source": "fred",
       "error": "FRED CSV unreachable and FRED_API_KEY is not set"
+    },
+    {
+      "id": "treasury_curve",
+      "source": "treasury",
+      "error": "Treasury yield curve unavailable (2018: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2018/all?type=daily_treasury_yield_curve&field_tdr_date_value=2018&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2019: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2019/all?type=daily_treasury_yield_curve&field_tdr_date_value=2019&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2020: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2020/all?type=daily_treasury_yield_curve&field_tdr_date_value=2020&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2021: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2022: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2022/all?type=daily_treasury_yield_curve&field_tdr_date_value=2022&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2023: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2024: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2025: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title; 2026: HTTP 404 Not Found https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv <!doctype html><html lang=en-us><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><title)"
     }
   ],
   "notes": [
