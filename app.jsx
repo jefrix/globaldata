@@ -227,7 +227,7 @@ const MARKET_ITEMS = MARKET_CATEGORIES.flatMap(category =>
 
 function formatMarketNumber(value, type) {
   const number = Number(value);
-  if (!Number.isFinite(number)) return '--';
+  if (value == null || !Number.isFinite(number)) return '--';
   const maximumFractionDigits = type === 'crypto' && number < 10 ? 4 : number >= 1000 ? 2 : 3;
   return number.toLocaleString(undefined, { maximumFractionDigits });
 }
@@ -235,7 +235,7 @@ function formatMarketNumber(value, type) {
 function formatMarketChange(value, pct) {
   const change = Number(value);
   const changePct = Number(pct);
-  if (!Number.isFinite(change) || !Number.isFinite(changePct)) return '--';
+  if (value == null || pct == null || !Number.isFinite(change) || !Number.isFinite(changePct)) return '--';
   const sign = change > 0 ? '+' : '';
   return `${sign}${formatMarketNumber(change)} / ${sign}${changePct.toFixed(2)}%`;
 }
@@ -248,13 +248,13 @@ function marketStatusFor(changePct) {
 
 function sourceQuoteFor(item, quotes = {}) {
   const liveQuote = quotes[item.symbol];
-  const quote = liveQuote?.ok ? liveQuote : item.fallback || liveQuote || {};
-  const fallback = !liveQuote?.ok;
-  const price = Number.isFinite(Number(quote.price)) ? Number(quote.price) : null;
-  const previousClose = Number.isFinite(Number(quote.previousClose)) ? Number(quote.previousClose) : null;
-  const change = Number.isFinite(Number(quote.change)) ? Number(quote.change)
+  const fallback = !usableMarketQuote(liveQuote, item);
+  const quote = fallback ? item.fallback || {} : liveQuote;
+  const price = Number.isFinite(quote.price) ? quote.price : null;
+  const previousClose = Number.isFinite(quote.previousClose) ? quote.previousClose : null;
+  const change = Number.isFinite(quote.change) ? quote.change
     : price !== null && previousClose !== null ? price - previousClose : null;
-  const changePct = Number.isFinite(Number(quote.changePct)) ? Number(quote.changePct)
+  const changePct = Number.isFinite(quote.changePct) ? quote.changePct
     : change !== null && previousClose ? (change / previousClose) * 100 : null;
   return {
     ...item,
@@ -273,20 +273,32 @@ function marketRowsFromQuotes(quotes = {}) {
   return MARKET_ITEMS.map(item => sourceQuoteFor(item, quotes));
 }
 
+function usableMarketQuote(quote, item) {
+  const time = Date.parse(quote?.marketTime);
+  const referenceTime = Date.parse(item.fallback?.marketTime);
+  return quote?.ok && Number.isFinite(quote.price) && quote.price > 0 &&
+    Number.isFinite(time) && (!Number.isFinite(referenceTime) || time >= referenceTime);
+}
+
+const MARKET_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
 async function fetchMarketQuotes(symbols) {
   const encoded = encodeURIComponent(symbols.join(','));
   const currentOrigin = window.location.origin && window.location.origin !== 'null' ? window.location.origin : null;
   const candidates = [
     window.GLOBALDATA_API_BASE,
-    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? currentOrigin : null,
-    'http://localhost:3000',
+    MARKET_LOCAL ? currentOrigin : null,
+    MARKET_LOCAL ? 'http://localhost:3000' : null,
   ].filter(Boolean).map(base => `${String(base).replace(/\/$/, '')}/api/markets?symbols=${encoded}`);
 
   for (const url of [...new Set(candidates)]) {
     try {
       const response = await fetch(url);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.json();
+      const payload = await response.json();
+      if (MARKET_ITEMS.some(item => usableMarketQuote(payload.quotes?.[item.symbol], item))) {
+        return payload;
+      }
     } catch {
       // Try the next source.
     }
@@ -296,37 +308,35 @@ async function fetchMarketQuotes(symbols) {
 }
 
 function useMarketData(active) {
-  const [state, setState] = useState(() => ({
+  const reference = {
     status: 'REFERENCE',
-    source: 'Static market snapshot',
     updatedAt: MARKET_CONFIG.generatedAt || null,
     quotes: {},
-  }));
+  };
+  const [state, setState] = useState(reference);
 
   useEffect(() => {
-    if (!active || !MARKET_ITEMS.length) return undefined;
+    if (!active || !MARKET_ITEMS.length || (!MARKET_LOCAL && !window.GLOBALDATA_API_BASE)) return undefined;
     let cancelled = false;
+    let loading = false;
     const symbols = MARKET_ITEMS.map(item => item.symbol);
 
     const load = async () => {
+      if (loading) return;
+      loading = true;
       try {
         const payload = await fetchMarketQuotes(symbols);
         if (cancelled) return;
-        const liveCount = Object.values(payload.quotes || {}).filter(quote => quote?.ok).length;
+        const liveCount = MARKET_ITEMS.filter(item => usableMarketQuote(payload.quotes?.[item.symbol], item)).length;
         setState({
-          status: liveCount ? 'LIVE DELAYED' : 'REFERENCE',
-          source: payload.source || 'Market data',
-          updatedAt: payload.generatedAt || new Date().toISOString(),
-          quotes: payload.quotes || {},
+          status: liveCount === MARKET_ITEMS.length ? 'LIVE DELAYED' : 'LIVE / REF',
+          updatedAt: payload.generatedAt || null,
+          quotes: payload.quotes,
         });
-      } catch (error) {
-        if (!cancelled) {
-          setState(current => ({
-            ...current,
-            status: 'REFERENCE',
-            source: `Static market snapshot${error?.message ? ` / ${error.message}` : ''}`,
-          }));
-        }
+      } catch {
+        if (!cancelled) setState(reference);
+      } finally {
+        loading = false;
       }
     };
 
@@ -979,7 +989,7 @@ function MarketBoard({ items, state, onSelect, selectedId }) {
     items: items.filter(item => item.categoryId === category.id),
   })).filter(category => category.items.length);
   const leaders = [...items]
-    .filter(item => Number.isFinite(Number(item.changePct)))
+    .filter(item => Number.isFinite(item.changePct))
     .sort((a, b) => Math.abs(Number(b.changePct)) - Math.abs(Number(a.changePct)))
     .slice(0, 4);
 
@@ -992,7 +1002,7 @@ function MarketBoard({ items, state, onSelect, selectedId }) {
         </div>
         <div className="market-status">
           <span>{state.status}</span>
-          <b>{state.updatedAt ? new Date(state.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '--:--'}</b>
+          <b>{state.updatedAt ? new Date(state.updatedAt).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }) : '--:--'}</b>
         </div>
       </div>
       <div className="market-leaders">

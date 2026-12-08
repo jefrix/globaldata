@@ -1,5 +1,5 @@
 const express = require('express');
-const fetch = require('node-fetch');
+const { fetchYahooChart } = require('../yahoo-markets');
 
 const router = express.Router();
 const CACHE_TTL_MS = Number(process.env.MARKETS_CACHE_TTL_MS || 45000);
@@ -18,44 +18,6 @@ function parseSymbols(value) {
     .slice(0, MAX_SYMBOLS);
 }
 
-function finite(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
-}
-
-async function fetchYahooChart(symbol) {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=5m`;
-  const response = await fetch(url, { timeout: 8000 });
-  if (!response.ok) throw new Error(`${symbol} HTTP ${response.status}`);
-  const payload = await response.json();
-  const error = payload.chart && payload.chart.error;
-  if (error) throw new Error(error.description || `${symbol} quote error`);
-  const meta = payload.chart && payload.chart.result && payload.chart.result[0] && payload.chart.result[0].meta;
-  if (!meta) throw new Error(`${symbol} missing quote metadata`);
-
-  const price = finite(meta.regularMarketPrice);
-  const previousClose = finite(meta.chartPreviousClose ?? meta.previousClose);
-  const change = price !== null && previousClose !== null ? price - previousClose : null;
-  const changePct = change !== null && previousClose ? (change / previousClose) * 100 : null;
-
-  return {
-    symbol,
-    price,
-    previousClose,
-    change,
-    changePct,
-    currency: meta.currency || null,
-    exchange: meta.exchangeName || null,
-    exchangeName: meta.fullExchangeName || null,
-    dayHigh: finite(meta.regularMarketDayHigh),
-    dayLow: finite(meta.regularMarketDayLow),
-    volume: finite(meta.regularMarketVolume),
-    marketTime: meta.regularMarketTime ? new Date(Number(meta.regularMarketTime) * 1000).toISOString() : null,
-    sourceUrl: `https://finance.yahoo.com/quote/${encodeURIComponent(symbol)}`,
-    ok: price !== null,
-  };
-}
-
 router.get('/', async (req, res) => {
   const symbols = parseSymbols(req.query.symbols);
   const cacheKey = symbols.join(',');
@@ -70,7 +32,7 @@ router.get('/', async (req, res) => {
     return;
   }
 
-  const results = await Promise.allSettled(symbols.map(fetchYahooChart));
+  const results = await Promise.allSettled(symbols.map(symbol => fetchYahooChart(symbol)));
   const quotes = {};
   results.forEach((result, index) => {
     const symbol = symbols[index];
