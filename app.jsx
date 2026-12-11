@@ -352,10 +352,10 @@ function useMarketData(active) {
 }
 
 // ============ SMALL UI BITS ============
-function Toggle({ on, onClick, color }) {
+function ToggleIndicator({ on, color }) {
   return (
-    <button
-      onClick={onClick}
+    <span
+      aria-hidden="true"
       style={{
         width: 32, height: 16, borderRadius: 2, position: 'relative', cursor: 'pointer',
         background: on ? color : 'transparent',
@@ -363,14 +363,13 @@ function Toggle({ on, onClick, color }) {
         transition: 'background .15s',
         padding: 0, flexShrink: 0,
       }}
-      aria-pressed={on}
     >
       <span style={{
         position: 'absolute', top: 1, left: on ? 17 : 1,
         width: 12, height: 12, background: on ? '#000' : 'var(--text-dim)',
         transition: 'left .15s',
       }} />
-    </button>
+    </span>
   );
 }
 
@@ -448,25 +447,19 @@ function LogisticsSublayerControls({ filters, active, onToggle }) {
 function LayerRow({ layer, active, opacity, onToggle, onOpacity, color, sublayerContent }) {
   return (
     <div className={`layer-row ${active ? 'active' : ''}`} data-layer-id={layer.id}>
-      <div
-        className="layer-head"
-        role="button"
-        tabIndex={0}
+      <button
+        type="button"
+        className="layer-head layer-control"
+        aria-pressed={active}
         onClick={onToggle}
-        onKeyDown={e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onToggle();
-          }
-        }}
       >
-        <div className="layer-idx">{layer.hotkey}</div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="layer-label">{layer.label}</div>
-          <div className="layer-sub">{layer.sub}</div>
-        </div>
-        <Toggle on={active} onClick={e => { e.stopPropagation(); onToggle(); }} color={color} />
-      </div>
+        <span className="layer-idx" aria-hidden="true">{layer.hotkey}</span>
+        <span style={{ flex: 1, minWidth: 0 }}>
+          <span className="layer-label">{layer.label}</span>
+          <span className="layer-sub">{layer.sub}</span>
+        </span>
+        <ToggleIndicator on={active} color={color} />
+      </button>
       <div className="layer-slider">
         <span className="sl-lbl">OPA</span>
         <Slider value={opacity} onChange={onOpacity} color={color} disabled={!active} />
@@ -524,7 +517,7 @@ function useDTG() {
 }
 
 // ============ TOP BAR ============
-function TopBar({ theme, classification, layerCount, onResetView, rotating, onToggleRotate }) {
+function TopBar({ theme, classification, onResetView, rotating, onToggleRotate, mapExpanded, onToggleMap, onOpenTweaks }) {
   const dtg = useDTG();
   return (
     <div className="top-bar">
@@ -537,7 +530,7 @@ function TopBar({ theme, classification, layerCount, onResetView, rotating, onTo
             <line x1="2" y1="14" x2="26" y2="14" stroke={theme.accent} strokeWidth="0.6" opacity=".4" />
             <circle cx="14" cy="14" r="1.5" fill={theme.accent} />
           </svg>
-          <div>
+          <div className="logo-copy">
             <div className="logo-t">JEFRIX GLOBAL DATA ANALYSIS</div>
             <div className="logo-st">INTELLIGENCE BRIEFING SYSTEM / v1.0</div>
             <nav className="top-links" aria-label="Jefrix project links">
@@ -561,13 +554,13 @@ function TopBar({ theme, classification, layerCount, onResetView, rotating, onTo
           <div className="dtg-lbl">DTG</div>
           <div className="dtg-val">{dtg}</div>
         </div>
-        <button className="iconbtn" onClick={onResetView} title="Reset view (R)">
+        <button className="iconbtn globe-action" onClick={onResetView} aria-label="Reset view" title="Reset view (R)">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
             <path d="M2 7a5 5 0 1 0 1.5-3.5" /><path d="M2 3v3h3" />
           </svg>
           RESET
         </button>
-        <button className={`iconbtn ${rotating ? 'on' : ''}`} onClick={onToggleRotate} title="Toggle globe rotation">
+        <button className={`iconbtn globe-action ${rotating ? 'on' : ''}`} onClick={onToggleRotate} aria-label="Rotate globe" aria-pressed={rotating} title="Toggle globe rotation">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2">
             <path d="M2.2 5.5A4.8 4.8 0 0 1 10.5 3" />
             <path d="M10.5 3H7.7" />
@@ -576,6 +569,10 @@ function TopBar({ theme, classification, layerCount, onResetView, rotating, onTo
           </svg>
           ROTATE
         </button>
+        <button type="button" className="iconbtn phone-control" aria-controls="dashboard-globe" aria-pressed={mapExpanded} onClick={onToggleMap}>
+          {mapExpanded ? 'EXIT MAP' : 'FULL MAP'}
+        </button>
+        <button type="button" className="iconbtn phone-control" onClick={onOpenTweaks}>TWEAKS</button>
         <div className="op-badge">OP <span>SENTINEL</span></div>
       </div>
     </div>
@@ -1068,7 +1065,7 @@ function Inspector({ pick, onClose, theme }) {
     <div className="inspector active">
       <div className="insp-hd">
         <span>{kind?.toUpperCase?.() || 'OBJECT'}</span>
-        <button onClick={onClose}>×</button>
+        <button type="button" className="insp-close" aria-label="Close inspector" onClick={onClose}>×</button>
       </div>
       <div className="insp-body">
         {kind === 'city' && <CityDetail d={data} />}
@@ -1340,10 +1337,13 @@ function ConflictDetail({ d }) {
 }
 
 // ============ TWEAKS ============
-function TweaksPanel({ tweaks, setTweaks, theme }) {
+function TweaksPanel({ tweaks, setTweaks, onClose }) {
   return (
     <div className="tweaks">
-      <div className="tweaks-hd">TWEAKS</div>
+      <div className="tweaks-hd">
+        <span>TWEAKS</span>
+        <button type="button" className="iconbtn" onClick={onClose} autoFocus>CLOSE</button>
+      </div>
       <div className="tweaks-body">
         <div className="tw-section">
           <div className="tw-lbl">THEME</div>
@@ -1741,6 +1741,7 @@ function App() {
     catch { return normalizeTweaks(null, TWEAK_DEFAULTS); }
   });
   const [tweaksOpen, setTweaksOpen] = useState(false);
+  const [mapExpanded, setMapExpanded] = useState(false);
   const [active, setActive] = useState(() => {
     const a = {}; LAYERS.forEach(l => a[l.id] = false); return a;
   });
@@ -1770,6 +1771,8 @@ function App() {
   const [rotating, setRotating] = useState(() => Boolean(tweaks.spin));
   const [camInfo, setCamInfo] = useState({ lat: 0, lon: 0, zoom: '1.0' });
   const globeRef = useRef(null);
+  const feedRef = useRef(null);
+  const sectionLinksRef = useRef(null);
   const engineRef = useRef(null);
   const economyFrameRef = useRef(null);
   const [economyMounted, setEconomyMounted] = useState(false);
@@ -1817,6 +1820,7 @@ useEffect(() => {
   const id = setInterval(() => {
     if (!engineRef.current || engineRef.current._stopped) return;
     const eng = engineRef.current;
+    setRotating(eng.autoSpin);
     const lat = Math.round(-eng.rotationX * 180 / Math.PI * 100) / 100;
     const lon = Math.round(((-90 - eng.rotationY * 180 / Math.PI) % 360 + 540) % 360 - 180);
     setCamInfo({ lat, lon, zoom: (320 / eng.currentZ).toFixed(2) });
@@ -1869,8 +1873,21 @@ useEffect(() => {
     const e = engineRef.current; if (!e) return;
     e.setGridVisible?.(tweaks.grid);
     if (e.landmasses) e.landmasses.visible = tweaks.projection !== 'wireframe';
-    e.autoSpin = rotating;
-  }, [tweaks, rotating]);
+  }, [tweaks]);
+
+  useEffect(() => {
+    if (engineRef.current) engineRef.current.autoSpin = Boolean(tweaks.spin);
+  }, [tweaks.spin]);
+
+  useEffect(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, [mapExpanded]);
+
+  useEffect(() => {
+    if (railPick && sectionLinksRef.current?.getClientRects().length) {
+      feedRef.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [railPick]);
 
   useEffect(() => {
     if (active.economy) setEconomyMounted(true);
@@ -1899,7 +1916,10 @@ useEffect(() => {
       if (e.key === '+' || e.key === '=') engineRef.current?.zoomBy(0.85);
       if (e.key === '-' || e.key === '_') engineRef.current?.zoomBy(1.18);
       if (e.key === 't' || e.key === 'T') setTweaksOpen(o => !o);
-      if (e.key === 'Escape') setPick(null);
+      if (e.key === 'Escape') {
+        setPick(null);
+        setTweaksOpen(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -2031,23 +2051,37 @@ useEffect(() => {
   });
 }, [tweaks.theme]);
   return (
-    <div className="app">
+    <div className={`app${mapExpanded ? ' is-map-expanded' : ''}`}>
       <TopBar
         theme={theme}
         classification={tweaks.classification}
-        layerCount={stats.activeLayers}
-        onResetView={() => engineRef.current?.resetView()}
+        onResetView={() => {
+          if (globeRef.current?.parentElement.classList.contains('local-map-mode')) {
+            window.GlobalDataLocalLayer?.resetView?.();
+          } else {
+            engineRef.current?.resetView();
+          }
+        }}
         rotating={rotating}
-        onToggleRotate={() => setRotating(on => {
-          const next = !on;
-          if (engineRef.current) engineRef.current.autoSpin = next;
+        onToggleRotate={() => {
+          const engine = engineRef.current;
+          const next = !(engine?.autoSpin ?? rotating);
+          if (engine) engine.autoSpin = next;
+          setRotating(next);
           setTweaks(t => ({ ...t, spin: next }));
-          return next;
-        })}
+        }}
+        mapExpanded={mapExpanded}
+        onToggleMap={() => setMapExpanded(value => !value)}
+        onOpenTweaks={() => setTweaksOpen(true)}
       />
+      <nav className="phone-section-links" aria-label="Dashboard sections" ref={sectionLinksRef}>
+        <a href="#dashboard-globe">Globe</a>
+        <a href="#dashboard-layers">Layers</a>
+        <a href="#dashboard-feed">Feed</a>
+      </nav>
       <div className="main">
         {/* LEFT RAIL */}
-        <aside className="rail-left">
+        <aside className="rail-left" id="dashboard-layers" aria-label="Data layers" tabIndex={-1}>
           <div className="rail-hd">
             <span>DATA LAYERS</span>
             <span className="rail-hd-count">{stats.activeLayers} ON</span>
@@ -2113,7 +2147,7 @@ useEffect(() => {
         </aside>
 
         {/* GLOBE */}
-        <div className={`globe-wrap ${active.markets ? 'market-mode' : ''}`}>
+        <div className={`globe-wrap ${active.markets ? 'market-mode' : ''}`} id="dashboard-globe" role="region" aria-label="Globe" tabIndex={-1}>
           <div ref={globeRef} className={`globe ${active.markets ? 'hidden-globe' : ''}`} />
           {active.markets && (
             <MarketBoard
@@ -2131,11 +2165,11 @@ useEffect(() => {
 
           {/* Zoom controls */}
           {!active.markets && <div className="zoom-controls">
-            <button onClick={() => engineRef.current?.zoomBy(0.85)}>+</button>
+            <button aria-label="Zoom globe in" onClick={() => engineRef.current?.zoomBy(0.85)}>+</button>
             <div className="zoom-rail">
               <div className="zoom-tick" style={{top: `${Math.max(0, Math.min(100, (1 - (parseFloat(camInfo.zoom) - 0.57) / 2.29) * 100))}%`}} />
             </div>
-            <button onClick={() => engineRef.current?.zoomBy(1.18)}>−</button>
+            <button aria-label="Zoom globe out" onClick={() => engineRef.current?.zoomBy(1.18)}>−</button>
           </div>}
 
           {/* Bearing indicator */}
@@ -2168,7 +2202,7 @@ useEffect(() => {
         </div>
 
         {/* RIGHT RAIL — FEED + EMPTY INSPECTOR */}
-        <aside className="rail-right">
+        <aside className="rail-right" id="dashboard-feed" aria-label="Inspector and event feed" tabIndex={-1} ref={feedRef}>
           <Inspector pick={railPick} onClose={clearRailSelection} theme={theme} />
           <EventFeed
             active={active}
@@ -2188,7 +2222,7 @@ useEffect(() => {
       {tweaksOpen && (
         <div className="tweaks-overlay" onClick={() => setTweaksOpen(false)}>
           <div onClick={e => e.stopPropagation()}>
-            <TweaksPanel tweaks={tweaks} setTweaks={setTweaks} theme={theme} />
+            <TweaksPanel tweaks={tweaks} setTweaks={setTweaks} onClose={() => setTweaksOpen(false)} />
           </div>
         </div>
       )}

@@ -1489,25 +1489,22 @@ window.GlobeEngine = (function () {
     const dom = this.renderer.domElement;
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-    let dragging = false;
-    let moved = false;
-    let lx = 0;
-    let ly = 0;
+    let drag = null;
 
     dom.addEventListener('pointerdown', e => {
-      dragging = true;
-      moved = false;
-      lx = e.clientX;
-      ly = e.clientY;
-      this.autoSpin = false;
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
     });
 
     window.addEventListener('pointerup', e => {
-      if (!dragging) return;
-      dragging = false;
+      if (drag?.id !== e.pointerId) return;
+      const { moved } = drag;
+      drag = null;
       if (moved || !this.pickHandler) return;
 
       const rect = dom.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right ||
+          e.clientY < rect.top || e.clientY > rect.bottom) return;
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, this.camera);
@@ -1521,13 +1518,24 @@ window.GlobeEngine = (function () {
       }
     });
 
+    const cancelDrag = e => {
+      if (drag?.id === e.pointerId) drag = null;
+    };
+    window.addEventListener('pointercancel', cancelDrag);
+    dom.addEventListener('lostpointercapture', cancelDrag);
+
     dom.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lx;
-      const dy = e.clientY - ly;
-      if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-      lx = e.clientX;
-      ly = e.clientY;
+      if (drag?.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (!drag.moved) {
+        if (Math.hypot(dx, dy) < (e.pointerType === 'touch' ? 8 : 3)) return;
+        drag.moved = true;
+        this.autoSpin = false;
+        dom.setPointerCapture(e.pointerId);
+      }
+      drag.x = e.clientX;
+      drag.y = e.clientY;
       this.rotationY += dx * 0.005;
       this.rotationX = Math.max(-1.25, Math.min(1.25, this.rotationX + dy * 0.005));
     });

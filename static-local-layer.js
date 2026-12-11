@@ -292,6 +292,7 @@
   function applyLocalZoom() {
     const overlay = document.querySelector('[data-local-map-overlay]');
     const svg = overlay?.querySelector('[data-local-map-svg]');
+    overlay?.querySelector('.local-map-stage')?.classList.toggle('is-zoomed', localZoom > MIN_LOCAL_ZOOM);
     if (svg) svg.style.transform = `scale(${localZoom})`;
     const tick = overlay?.querySelector('[data-local-zoom-tick]');
     const label = overlay?.querySelector('[data-local-zoom-label]');
@@ -424,12 +425,15 @@
   function setUiActive(row, active) {
     row.classList.toggle('active', active);
     const knob = row.querySelector('[data-local-knob]');
+    const indicator = row.querySelector('[data-local-indicator]');
     const button = row.querySelector('[data-local-toggle]');
     const slider = row.querySelector('input[type="range"]');
     if (button) {
-      button.style.background = active ? '#73ff9a' : 'transparent';
-      button.style.borderColor = active ? '#73ff9a' : 'var(--edge)';
       button.setAttribute('aria-pressed', String(active));
+    }
+    if (indicator) {
+      indicator.style.background = active ? '#73ff9a' : 'transparent';
+      indicator.style.borderColor = active ? '#73ff9a' : 'var(--edge)';
     }
     if (knob) {
       knob.style.left = active ? '17px' : '1px';
@@ -456,16 +460,16 @@
     row.className = 'layer-row';
     row.dataset.localRow = '1';
     row.innerHTML = [
-      '<div class="layer-head">',
-      '<div class="layer-idx">L</div>',
-      '<div style="flex:1;min-width:0">',
-      '<div class="layer-label">LOCAL</div>',
-      '<div class="layer-sub">GEORGIA / COUNTY LEVEL</div>',
-      '</div>',
-      '<button data-local-toggle aria-pressed="false" style="width:32px;height:16px;border-radius:2px;position:relative;cursor:pointer;background:transparent;border:1px solid var(--edge);padding:0;flex-shrink:0">',
+      '<button type="button" class="layer-head layer-control" data-local-toggle aria-pressed="false">',
+      '<span class="layer-idx" aria-hidden="true">L</span>',
+      '<span style="flex:1;min-width:0">',
+      '<span class="layer-label">LOCAL</span>',
+      '<span class="layer-sub">GEORGIA / COUNTY LEVEL</span>',
+      '</span>',
+      '<span data-local-indicator aria-hidden="true" style="width:32px;height:16px;border-radius:2px;position:relative;border:1px solid var(--edge);flex-shrink:0">',
       '<span data-local-knob style="position:absolute;top:1px;left:1px;width:12px;height:12px;background:var(--text-dim);transition:left .15s"></span>',
+      '</span>',
       '</button>',
-      '</div>',
       '<div class="layer-slider">',
       '<span class="sl-lbl">OPA</span>',
       '<input type="range" min="0" max="100" value="100" class="opSlider" style="--sc:#73ff9a;opacity:.3" disabled>',
