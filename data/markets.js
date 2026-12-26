@@ -1,5 +1,5 @@
 window.GLOBALDATA_MARKETS = {
-  "generatedAt": "2026-12-26T15:40:11.349Z",
+  "generatedAt": "2026-12-26T20:06:54.516Z",
   "refreshMs": 60000,
   "source": "Yahoo Finance chart API via optional GlobalData API route; static fallbacks are generated snapshots.",
   "categories": [
@@ -185,9 +185,9 @@ window.GLOBALDATA_MARKETS = {
           "sourceUrl": "https://finance.yahoo.com/quote/%5EFTSE",
           "fallback": {
             "price": 10938,
-            "previousClose": 10907.42,
-            "change": 30.579999999999927,
-            "changePct": 0.2803596084133546,
+            "previousClose": 10907.4,
+            "change": 30.600000000000364,
+            "changePct": 0.2805434842400606,
             "currency": "GBP",
             "exchange": "FGI",
             "exchangeName": "FTSE Index",
@@ -257,12 +257,12 @@ window.GLOBALDATA_MARKETS = {
             "previousClose": 6173.03,
             "change": 84.15999999999985,
             "changePct": 1.36334992702125,
-            "currency": "EUR",
+            "currency": null,
             "exchange": "ZRH",
             "exchangeName": "Zurich",
             "dayHigh": 0,
             "dayLow": 0,
-            "volume": 0,
+            "volume": null,
             "marketTime": "2026-12-24T17:00:00.000Z"
           }
         }
@@ -452,7 +452,7 @@ window.GLOBALDATA_MARKETS = {
             "exchangeName": "BSE",
             "dayHigh": 82998.66,
             "dayLow": 82102.55,
-            "volume": 0,
+            "volume": null,
             "marketTime": "2026-12-24T10:12:25.000Z"
           }
         }
@@ -571,7 +571,7 @@ window.GLOBALDATA_MARKETS = {
             "currency": "USD",
             "exchange": "CMX",
             "exchangeName": "COMEX",
-            "dayHigh": 5.548,
+            "dayHigh": 5.5475,
             "dayLow": 5.473,
             "volume": 19811,
             "marketTime": "2026-12-24T18:44:55.000Z"
@@ -593,17 +593,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/BTC-USD",
           "fallback": {
-            "price": 49315.34,
+            "price": 49425.33,
             "previousClose": 49857.883,
-            "change": -542.5430000000051,
-            "changePct": -1.088178974626751,
+            "change": -432.5529999999999,
+            "changePct": -0.8675719344120566,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
             "dayHigh": 50038.78,
             "dayLow": 48717.707,
-            "volume": 17451628544,
-            "marketTime": "2026-12-26T15:39:57.000Z"
+            "volume": 17022169088,
+            "marketTime": "2026-12-26T20:06:49.000Z"
           }
         },
         {
@@ -616,17 +616,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/ETH-USD",
           "fallback": {
-            "price": 1572.74,
+            "price": 1577.96,
             "previousClose": 1587.8922,
-            "change": -15.152199999999993,
-            "changePct": -0.9542335430578974,
+            "change": -9.932199999999966,
+            "changePct": -0.625495861746784,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
             "dayHigh": 1592.502,
             "dayLow": 1552.1602,
-            "volume": 6582370816,
-            "marketTime": "2026-12-26T15:40:06.000Z"
+            "volume": 6347666944,
+            "marketTime": "2026-12-26T20:06:47.000Z"
           }
         },
         {
@@ -639,17 +639,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/SOL-USD",
           "fallback": {
-            "price": 59.94,
+            "price": 60.24,
             "previousClose": 61.36146,
-            "change": -1.4214600000000033,
-            "changePct": -2.3165354931254947,
+            "change": -1.121459999999999,
+            "changePct": -1.8276292643623522,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
             "dayHigh": 61.46329,
             "dayLow": 59.60913,
-            "volume": 1450756096,
-            "marketTime": "2026-12-26T15:40:06.000Z"
+            "volume": 1360399488,
+            "marketTime": "2026-12-26T20:06:48.000Z"
           }
         },
         {
@@ -662,17 +662,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/XRP-USD",
           "fallback": {
-            "price": 0.8049,
+            "price": 0.8066,
             "previousClose": 0.81885153,
-            "change": -0.013951530000000045,
-            "changePct": -1.7037923834617548,
+            "change": -0.01225153000000001,
+            "changePct": -1.4961845403158751,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
             "dayHigh": 0.8192681,
             "dayLow": 0.79912144,
-            "volume": 869270592,
-            "marketTime": "2026-12-26T15:39:51.000Z"
+            "volume": 833713280,
+            "marketTime": "2026-12-26T20:06:49.000Z"
           }
         },
         {
@@ -685,17 +685,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/BNB-USD",
           "fallback": {
-            "price": 465.89,
+            "price": 466.69,
             "previousClose": 467.64032,
-            "change": -1.7503199999999879,
-            "changePct": -0.3742876576596278,
+            "change": -0.9503199999999765,
+            "changePct": -0.20321601011648793,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
-            "dayHigh": 467.77048,
+            "dayHigh": 467.86386,
             "dayLow": 458.98138,
-            "volume": 584149120,
-            "marketTime": "2026-12-26T15:40:01.000Z"
+            "volume": 575284416,
+            "marketTime": "2026-12-26T20:06:47.000Z"
           }
         }
       ]
