@@ -1,5 +1,5 @@
 window.GLOBALDATA_MARKETS = {
-  "generatedAt": "2027-01-01T02:42:45.287Z",
+  "generatedAt": "2027-01-01T17:20:26.761Z",
   "refreshMs": 60000,
   "source": "Yahoo Finance chart API via optional GlobalData API route; static fallbacks are generated snapshots.",
   "categories": [
@@ -18,9 +18,9 @@ window.GLOBALDATA_MARKETS = {
           "sourceUrl": "https://finance.yahoo.com/quote/%5EDJI",
           "fallback": {
             "price": 49520.78,
-            "previousClose": 49962.51,
-            "change": -441.7300000000032,
-            "changePct": -0.8841229153619448,
+            "previousClose": 49962.5,
+            "change": -441.72000000000116,
+            "changePct": -0.8841030773079832,
             "currency": "USD",
             "exchange": "DJI",
             "exchangeName": "DJI",
@@ -257,12 +257,12 @@ window.GLOBALDATA_MARKETS = {
             "previousClose": 6296.88,
             "change": 3.930000000000291,
             "changePct": 0.062411861112174456,
-            "currency": "EUR",
+            "currency": null,
             "exchange": "ZRH",
             "exchangeName": "Zurich",
             "dayHigh": 0,
             "dayLow": 0,
-            "volume": 0,
+            "volume": null,
             "marketTime": "2026-12-31T17:00:00.000Z"
           }
         }
@@ -306,9 +306,9 @@ window.GLOBALDATA_MARKETS = {
           "sourceUrl": "https://finance.yahoo.com/quote/%5EHSI",
           "fallback": {
             "price": 22773.48,
-            "previousClose": 22723.81,
-            "change": 49.669999999998254,
-            "changePct": 0.2185813030473246,
+            "previousClose": 22723.8,
+            "change": 49.68000000000029,
+            "changePct": 0.21862540596203228,
             "currency": "HKD",
             "exchange": "HKG",
             "exchangeName": "HKSE",
@@ -328,15 +328,15 @@ window.GLOBALDATA_MARKETS = {
           "region": "China",
           "sourceUrl": "https://finance.yahoo.com/quote/000001.SS",
           "fallback": {
-            "price": 3610.9717,
-            "previousClose": 3583.5686,
-            "change": 27.403099999999995,
-            "changePct": 0.7646874682404572,
+            "price": 3610.972,
+            "previousClose": 3583.57,
+            "change": 27.402000000000044,
+            "changePct": 0.7646564738514956,
             "currency": "CNY",
             "exchange": "SHH",
             "exchangeName": "Shanghai",
             "dayHigh": 3616.709,
-            "dayLow": 3577.3203,
+            "dayLow": 3577.32,
             "volume": 1970577340,
             "marketTime": "2026-12-31T07:00:24.000Z"
           }
@@ -352,9 +352,9 @@ window.GLOBALDATA_MARKETS = {
           "sourceUrl": "https://finance.yahoo.com/quote/399001.SZ",
           "fallback": {
             "price": 10497.769,
-            "previousClose": 10324.182,
-            "change": 173.58699999999953,
-            "changePct": 1.6813632305203405,
+            "previousClose": 10324.2,
+            "change": 173.5689999999995,
+            "changePct": 1.6811859514538607,
             "currency": "CNY",
             "exchange": "SHZ",
             "exchangeName": "Shenzhen",
@@ -420,17 +420,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "India",
           "sourceUrl": "https://finance.yahoo.com/quote/%5ENSEI",
           "fallback": {
-            "price": 25309.9,
-            "previousClose": 25274.8,
-            "change": 35.10000000000218,
-            "changePct": 0.1388735024609579,
+            "price": 25275.5,
+            "previousClose": 25078.7,
+            "change": 196.79999999999927,
+            "changePct": 0.7847296709957026,
             "currency": "INR",
             "exchange": "NSI",
             "exchangeName": "NSE",
-            "dayHigh": 25309.9,
-            "dayLow": 25045.1,
+            "dayHigh": 25339.95,
+            "dayLow": 25138.8,
             "volume": 0,
-            "marketTime": "2026-12-31T10:11:14.000Z"
+            "marketTime": "2027-01-01T10:11:11.000Z"
           }
         },
         {
@@ -443,17 +443,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "India",
           "sourceUrl": "https://finance.yahoo.com/quote/%5EBSESN",
           "fallback": {
-            "price": 82115.24,
-            "previousClose": 82182,
-            "change": -66.75999999999476,
-            "changePct": -0.08123433355235303,
+            "price": 82228.83,
+            "previousClose": 81546.4,
+            "change": 682.4300000000076,
+            "changePct": 0.8368609773086337,
             "currency": "INR",
             "exchange": "BSE",
             "exchangeName": "BSE",
-            "dayHigh": 82263.3,
-            "dayLow": 81465.63,
-            "volume": 0,
-            "marketTime": "2026-12-31T10:12:22.000Z"
+            "dayHigh": 82373.7,
+            "dayLow": 81782.66,
+            "volume": null,
+            "marketTime": "2027-01-01T10:12:20.000Z"
           }
         }
       ]
@@ -593,17 +593,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/BTC-USD",
           "fallback": {
-            "price": 49223.86,
+            "price": 49248.63,
             "previousClose": 49322.438,
-            "change": -98.57800000000134,
-            "changePct": -0.19986441059544002,
+            "change": -73.80800000000454,
+            "changePct": -0.1496438598594914,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
-            "dayHigh": 49405.066,
-            "dayLow": 49080.523,
-            "volume": 24545482752,
-            "marketTime": "2027-01-01T02:42:42.000Z"
+            "dayHigh": 49581.598,
+            "dayLow": 48735.49,
+            "volume": 15213470720,
+            "marketTime": "2027-01-01T17:20:21.000Z"
           }
         },
         {
@@ -616,17 +616,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/ETH-USD",
           "fallback": {
-            "price": 1591.78,
+            "price": 1622.5,
             "previousClose": 1597.6152,
-            "change": -5.835199999999986,
-            "changePct": -0.3652443967733899,
+            "change": 24.88480000000004,
+            "changePct": 1.5576216350470402,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
-            "dayHigh": 1601.7073,
+            "dayHigh": 1624.0789,
             "dayLow": 1584.8401,
-            "volume": 8399026688,
-            "marketTime": "2027-01-01T02:42:40.000Z"
+            "volume": 5590669824,
+            "marketTime": "2027-01-01T17:20:23.000Z"
           }
         },
         {
@@ -639,17 +639,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/SOL-USD",
           "fallback": {
-            "price": 59.94,
+            "price": 61.07,
             "previousClose": 59.759136,
-            "change": 0.1808639999999997,
-            "changePct": 0.30265497814426184,
+            "change": 1.3108640000000022,
+            "changePct": 2.193579237825664,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
-            "dayHigh": 59.943882,
+            "dayHigh": 61.087048,
             "dayLow": 59.464893,
-            "volume": 2488165120,
-            "marketTime": "2027-01-01T02:42:40.000Z"
+            "volume": 1303800448,
+            "marketTime": "2027-01-01T17:20:21.000Z"
           }
         },
         {
@@ -662,17 +662,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/XRP-USD",
           "fallback": {
-            "price": 0.7406,
+            "price": 0.7534,
             "previousClose": 0.73910785,
-            "change": 0.0014921500000000254,
-            "changePct": 0.20188528643012318,
+            "change": 0.014292149999999948,
+            "changePct": 1.9337029095280136,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
-            "dayHigh": 0.7411365,
+            "dayHigh": 0.75344384,
             "dayLow": 0.7376394,
-            "volume": 1318725376,
-            "marketTime": "2027-01-01T02:42:41.000Z"
+            "volume": 852112640,
+            "marketTime": "2027-01-01T17:20:23.000Z"
           }
         },
         {
@@ -685,17 +685,17 @@ window.GLOBALDATA_MARKETS = {
           "region": "USD",
           "sourceUrl": "https://finance.yahoo.com/quote/BNB-USD",
           "fallback": {
-            "price": 463.32,
+            "price": 465.08,
             "previousClose": 463.01132,
-            "change": 0.3086799999999812,
-            "changePct": 0.0666679164561206,
+            "change": 2.068679999999972,
+            "changePct": 0.4467882124350593,
             "currency": "USD",
             "exchange": "CCC",
             "exchangeName": "CCC",
-            "dayHigh": 463.79736,
-            "dayLow": 461.94696,
-            "volume": 728752000,
-            "marketTime": "2027-01-01T02:42:26.000Z"
+            "dayHigh": 465.21124,
+            "dayLow": 460.712,
+            "volume": 586985280,
+            "marketTime": "2027-01-01T17:19:52.000Z"
           }
         }
       ]
